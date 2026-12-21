@@ -1,45 +1,254 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">CV - Vi Thanh Son</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <div class="page-toolbar">
-        <div class="language-switcher">
-            <select id="languageSelect"></select>
-        </div>
-    </div>
 
-    <div class="cv-shell">
-        <aside class="sidebar">
-            <div class="profile-card" id="profileRoot"></div>
-            <div id="sidebarSectionsRoot"></div>
-        </aside>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Professional bilingual resume — Vi Thanh Son, Software Engineer" name="description"/><title>Vi Thành Sơn — Software Engineer | CV Việt / English</title><style>
+@page { size: A4; margin: 0; }
+:root{--navy:#12334d;--ink:#162e44;--teal:#07998d;--muted:#546b7c;--rule:#dce6eb;--pale:#e8f5f3;--pale2:#f0f6f8;--bg:#e8edf2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font-family:Arial,"DejaVu Sans",sans-serif}a{text-decoration:none;color:inherit}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}
+.preview-toolbar{height:62px;background:#fff;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:9px 24px;border-bottom:1px solid var(--rule);gap:12px}.preview-toolbar strong{font-size:13px;letter-spacing:.02em}.actions{display:flex;align-items:center;gap:9px}.actions button,.actions a{display:inline-block;text-decoration:none;padding:10px 14px;border:0;background:#edf3f5;border-radius:7px;font-size:12px;font-weight:bold;color:var(--ink)}.actions button.active{background:#d5f1ec;color:#006f64}.actions .save{background:var(--navy);color:#fff}.screen-note{text-align:center;color:#5b6d79;font-size:12px;padding:18px 12px 0}
+/* The two printed sheets are shown side-by-side on wide displays. Only the preview is scaled. */
+.preview-frame{--preview-scale:1;width:calc((210mm * 2 + 22px) * var(--preview-scale));height:calc(297mm * var(--preview-scale));margin:22px auto 38px;position:relative}
+.pages{display:flex;gap:22px;align-items:flex-start;transform:scale(var(--preview-scale));transform-origin:top left;width:calc(210mm * 2 + 22px)}
+.sheet{flex:none;width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 12px 35px #22394b22}
+.hero{height:151px;padding:29px 37px 21px;color:#fff;background:linear-gradient(112deg,#133b5b 0%,#153653 67%,#087f81 88%,#d7f4f0 89%,#fff 100%);position:relative}.hero:after{content:"";position:absolute;width:150px;height:220px;top:-33px;right:106px;background:#ffffff10;transform:skew(-38deg);pointer-events:none}.hero h1{font-size:35px;letter-spacing:-1.5px;margin:0;font-weight:800}.hero h3{font-size:21px;margin:3px 0 5px}.hero p{font-size:10.3px;margin:0;color:#e4f3f7;letter-spacing:.1px}
+.page1-body{padding:23px 27px 24px 28px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:23px}
+.sidebar{padding-right:17px;border-right:1px solid #d8e3e8}
+.contacts{font-size:10px;line-height:1.42;display:grid;gap:9px}.contacts div{display:flex;gap:10px;align-items:center;white-space:nowrap}.contacts i{font-size:15px;line-height:1;color:#007a75;width:19px;text-align:center;font-style:normal;font-weight:bold}
+.stats{margin:25px 0 23px;padding:10px 12px;background:#eaf5f6;border-radius:11px}.stats>div{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #cfdee4}.stats>div:last-child{border:0}.stat-icon{font-size:20px;color:#068b7e;width:27px;text-align:center}.stats p{margin:0}.stats b{font-size:13px;display:block}.stats small{display:block;font-size:9px;color:#4b6c79;margin-top:2px}
+.section-head{display:flex;gap:8px;align-items:center;border-bottom:2px solid var(--teal);padding:0 0 8px;margin:0 0 12px;font-size:15px;line-height:1.18;font-weight:800;text-transform:uppercase;letter-spacing:-.2px}.head-icon{color:#087f79;font-size:19px;line-height:1}
+.sidebar .section-head{font-size:14px;margin-top:19px;margin-bottom:10px}.sidebar .head-icon{font-size:17px}
+ul{margin:0}.dot-list{padding:0;list-style:none}.dot-list li{font-size:10px;line-height:1.6;padding:0 0 6px 16px;position:relative}.dot-list li:before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#069990;left:5px;top:7px}
+.tech-chips{display:flex;flex-wrap:wrap;gap:6px}.tech-chips span{background:#eef3f5;border-radius:5px;padding:5px 7px;font-size:9px;font-weight:600}
+.workarea{min-width:0}.workarea .section-head{margin-top:0}.summary{font-size:10.5px;line-height:1.57;margin:0 0 20px}.employer{display:flex;justify-content:space-between;align-items:start;gap:12px;margin:12px 0 9px}.employer strong{font-size:19px;font-weight:800;display:block}.employer div div{font-size:10px;line-height:1.5}.period{font-weight:700;font-size:9px;color:#155d5b;background:#def3ee;border-radius:11px;padding:5px 9px;white-space:nowrap}.employer-intro,.shb-summary{font-size:10px;line-height:1.52;margin:0 0 10px}
+.project{margin:12px 0 16px}.project-band{background:linear-gradient(90deg,#e6f2f3,#f1f6f7);border-radius:6px;display:flex;gap:9px;align-items:center;padding:5px 8px;margin-bottom:7px}.index{background:#009d92;color:white;border-radius:5px;padding:5px 8px;font-size:11px}.proj-heading{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}.proj-heading strong{font-size:11.3px;line-height:1.2}.proj-heading em{font-size:9px;line-height:1.3;color:var(--muted)}
+.square-list{list-style:none;padding:0 0 0 8px}.square-list li{font-size:9.3px;line-height:1.45;padding:0 0 5px 12px;position:relative}.square-list li:before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;background:#008f84}.pageno{position:absolute;right:24px;bottom:13px;font-size:8px;color:#7d929f}
+.sheet-two{padding:29px 38px 24px}.sheet-two>.section-head{margin-bottom:14px;font-size:17px}.shb-employer{margin-top:8px;margin-bottom:7px}.shb-summary{margin-bottom:12px}
+.system{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:8px 0 11px;margin-bottom:7px;border-bottom:1px solid var(--rule)}.system:last-of-type{margin-bottom:13px}.system-icon{height:49px;border-radius:8px;background:#e9f5f3;color:#007e76;font-size:23px;display:grid;place-items:center}.system-title{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:0 0 6px}.system-title strong{font-size:12px}.system-title span{font-size:9px;background:#e2f3f0;color:#226a66;border-radius:9px;padding:4px 9px;white-space:nowrap}.system .square-list li{font-size:9.8px;line-height:1.47}
+.sheet-two>.section-head:not(:first-child){margin-top:22px}.expertise{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 29px}.expert{padding-right:10px;border-right:1px solid var(--rule)}.expert:last-child{border:0}.expert h3{font-size:10.5px;margin:0 0 9px;line-height:1.35}.expert ul{padding:0;list-style:none}.expert li{font-size:9.2px;line-height:1.5;padding:0 0 6px 10px;position:relative}.expert li:before{content:"•";position:absolute;left:0;color:#048c82}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--rule);padding-top:21px}.bottom-grid section:nth-child(1){padding-right:16px;border-right:1px solid var(--rule)}.bottom-grid .section-head{font-size:16px}.bottom-grid h3{font-size:12px;margin:12px 0 9px}.bottom-grid p{font-size:10px;line-height:1.6;margin:4px 0}
+[hidden]{display:none!important}
+@media screen and (max-width:1635px) and (min-width:850px){.preview-frame{--preview-scale:calc((100vw - 62px) / 1635)}}
+@media screen and (max-width:849px){.preview-frame{--preview-scale:1;width:calc(210mm + 28px);height:auto;margin:20px auto}.pages{flex-direction:column;width:210mm;transform:none}.sheet{margin-bottom:20px}.screen-note{padding:15px}.preview-toolbar{height:auto;min-height:56px}.preview-toolbar strong{font-size:11px}}
+/* More legible typesetting and fuller A4 composition */
+.contacts{font-size:11px;gap:11px}.stats{margin:27px 0 26px;padding:12px}.stats>div{padding:10px 0}.sidebar .section-head{margin-top:23px}.dot-list li{font-size:10.8px;padding-bottom:8px}.tech-chips{gap:7px}.tech-chips span{font-size:9.6px;padding:6px 7px}
+.summary{font-size:11.2px;line-height:1.64;margin-bottom:25px}.employer-intro,.shb-summary{font-size:10.8px;line-height:1.58}.project{margin:15px 0 19px}.project-band{padding:8px 9px;margin-bottom:9px}.proj-heading strong{font-size:12.2px}.square-list li{font-size:10.25px;line-height:1.51;padding-bottom:6px}.sheet-two>.section-head{font-size:18px}.system{padding:11px 0 14px;margin-bottom:10px}.system .square-list li{font-size:10.7px;line-height:1.51}.system-title strong{font-size:12.8px}.expertise{margin:24px 0 40px}.expert h3{font-size:11.5px}.expert li{font-size:10px;line-height:1.55;padding-bottom:8px}.bottom-grid{padding-top:27px}.bottom-grid p{font-size:10.8px;line-height:1.7}
+@media print{@page{size:A4;margin:0}html,body{margin:0!important;padding:0!important;width:210mm!important;background:#fff!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.preview-toolbar,.screen-note{display:none!important}.preview-frame{width:210mm!important;height:auto!important;margin:0!important;--preview-scale:1!important}.pages{width:210mm!important;display:block!important;transform:none!important;gap:0!important}.sheet{width:210mm!important;height:297mm!important;box-shadow:none!important;break-after:page;page-break-after:always;margin:0!important}.sheet:last-child{break-after:auto;page-break-after:auto}}
 
-        <main class="main-content" id="mainContentRoot"></main>
-    </div>
 
-    <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
-        <div class="lightbox-backdrop" data-close-lightbox></div>
-        <div class="lightbox-dialog" role="dialog" aria-modal="true" id="lightboxDialog">
-            <button type="button" class="lightbox-close" id="closeLightbox">
-                <i class="fas fa-times"></i>
-            </button>
-            <img src="images/avatar.png" alt="" class="lightbox-image" id="lightboxImage">
-        </div>
-    </div>
+/* FINAL LAYOUT — responsive paired A4 sheets, exact print geometry */
+:root{--navy:#143451;--ink:#122c41;--teal:#07978b;--pale:#e5f3f2}
+body{font-family:Arial,'DejaVu Sans',sans-serif;background:#e9eef3}
+.preview-toolbar{height:68px;padding:12px 28px;box-shadow:0 1px 10px #172f4010}
+.preview-toolbar strong{font-size:14px}
+.actions button,.actions a{font-size:13px;padding:11px 16px;border-radius:8px}
+.screen-note{padding-top:14px}
+.preview-frame{margin-top:19px}
+.sheet{box-shadow:0 8px 24px #132d4422}
+.hero{height:151px;isolation:isolate;background:#fff;padding:0 0 0 0;overflow:hidden}
+.hero::after{display:none!important}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+.hero .hero-inner{position:absolute;top:17%;left:5.6%;width:91%;z-index:1}
+.hero h1{font-family:'Noto Serif','FreeSerif','Liberation Serif',Georgia,serif;font-size:39px;font-weight:800;letter-spacing:-.035em;line-height:1.22;margin:0;white-space:nowrap;font-kerning:normal;font-feature-settings:'kern' 1;text-rendering:optimizeLegibility;font-synthesis:none}
+.hero h3{font-family:Arial,'DejaVu Sans',sans-serif;font-size:23px;line-height:1.12;letter-spacing:-.025em;margin:2px 0 6px;font-weight:750}
+.hero p{font-size:11.4px;line-height:1.25;color:#fff;letter-spacing:0;margin:0;white-space:nowrap;font-weight:500}
+.page1-body{grid-template-columns:245px minmax(0,1fr);gap:22px;padding:22px 27px 25px 28px}
+.contacts{gap:11px;font-size:10.4px}
+.contacts div{white-space:normal;align-items:center}
+.contacts i{color:#00867d;font-size:15px}
+.stats{margin:27px 0 24px;padding:10px 14px;border-radius:12px}
+.stats>div{padding:11px 0}
+.stats b{font-size:13px}
+.sidebar .section-head{font-size:14px;margin-top:21px}
+.dot-list li{font-size:10px;line-height:1.45;padding-bottom:7px}
+.tech-chips{gap:6px}
+.tech-chips span{font-size:9px;padding:6px 7px}
+.section-head{font-size:16px;line-height:1.35;margin-bottom:12px;padding-bottom:8px}
+.summary{font-size:10.4px;line-height:1.6;margin-bottom:19px}
+.employer{margin-top:13px;margin-bottom:9px}
+.employer strong{font-size:18px}
+.employer-intro{font-size:10.2px;line-height:1.57}
+.project{margin:13px 0 14px}
+.project-band{padding:6px 8px;margin-bottom:8px}
+.proj-heading strong{font-size:11.9px}
+.proj-heading em{font-size:9px}
+.square-list li{font-size:9.5px;line-height:1.48;padding-bottom:5px}
+.sheet-two{padding:33px 38px 24px}
+.sheet-two>.section-head{font-size:18px;margin-bottom:15px}
+.shb-summary{font-size:10.4px;line-height:1.58;margin-bottom:12px}
+.system{padding:12px 0 12px;gap:13px;grid-template-columns:53px minmax(0,1fr)}
+.system-title strong{font-size:12.5px}
+.system .square-list li{font-size:10px;line-height:1.48;padding-bottom:4px}
+.expertise{margin:22px 0 32px;gap:14px}
+.expert h3{font-size:10.6px}
+.expert li{font-size:9.4px;line-height:1.54}
+.bottom-grid{padding-top:23px}
+.bottom-grid .section-head{font-size:15px}
+.bottom-grid p{font-size:10px}
+/* Content typography measured against approved reference at 740px page width. */
+.hero h1{font-size:47px;letter-spacing:-.028em;font-weight:700;font-family:'Noto Serif','FreeSerif',Georgia,serif}
+.hero h3{font-size:25px;margin-top:2px}
+.hero p{font-size:12px}
+.contacts{font-size:12px;gap:12px}
+.contacts i{font-size:19px;width:22px}
+.stats{margin:28px 0 24px;padding:12px 14px}
+.stats b{font-size:15px}
+.stats small{font-size:10px}
+.stats>div{padding:12px 0}
+.section-head{font-size:18px}
+.sidebar .section-head{font-size:16px}
+.sidebar .head-icon{font-size:19px}
+.dot-list li{font-size:11.3px;line-height:1.5;padding-bottom:8px}
+.tech-chips span{font-size:10px}
+.summary{font-size:11.8px;line-height:1.56;margin-bottom:22px}
+.employer strong{font-size:21px}
+.employer-intro{font-size:11.2px;line-height:1.52}
+.period{font-size:10px}
+.project-band{padding:8px 9px}
+.proj-heading strong{font-size:13px}
+.proj-heading em{font-size:10px}
+.square-list li{font-size:10.5px;line-height:1.47;padding-bottom:6px}
+.shb-summary{font-size:11.5px}
+.system{padding:15px 0 14px}
+.system-title strong{font-size:14px}
+.system .square-list li{font-size:11.2px;line-height:1.52}
+.expert h3{font-size:11.8px}
+.expert li{font-size:10.5px}
+.bottom-grid p{font-size:11.2px}
+/* On desktop the two A4 pages are visually scaled together; print uses actual 210×297mm. */
+@media screen and (max-width:849px){
+  html,body{overflow-x:hidden}
+  .preview-frame{width:calc(210mm * var(--preview-scale));height:calc((297mm * 2 + 22px) * var(--preview-scale));margin:16px auto 26px}
+  .pages{width:210mm;display:flex;flex-direction:column;gap:22px;transform:scale(var(--preview-scale));transform-origin:top left}
+  .sheet{flex:none;margin:0;box-shadow:0 8px 28px #172c3b22}
+  .preview-toolbar{padding:10px 12px;gap:6px}
+  .preview-toolbar strong{font-size:11px}
+  .actions{gap:5px}
+  .actions button,.actions a{font-size:10px;padding:9px 10px}
+  .screen-note{font-size:11px;line-height:1.5}
+}
+@media screen and (min-width:850px){
+  .preview-frame{width:calc((210mm * 2 + 22px) * var(--preview-scale));height:calc(297mm * var(--preview-scale))}
+  .pages{width:calc(210mm * 2 + 22px);display:flex;flex-direction:row;gap:22px;transform:scale(var(--preview-scale));transform-origin:top left}
+}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .preview-frame{width:210mm!important;height:594mm!important;margin:0!important;--preview-scale:1!important}
+  .pages{display:block!important;transform:none!important;width:210mm!important;height:auto!important}
+  .sheet{width:210mm!important;min-width:210mm!important;height:297mm!important;max-height:297mm!important;margin:0!important;box-shadow:none!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
+  .sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+  .preview-toolbar,.screen-note{display:none!important}
+}
 
-    <button id="downloadBtn" aria-label="Export PDF">
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/pdf.png" alt="Export PDF">
-    </button>
+/* Reviewed release: responsive pages, stable print layout and accessible controls. */
+@media screen and (max-width:849px){
+  .preview-toolbar{flex-wrap:wrap;align-items:center;justify-content:center;padding:10px 8px;min-height:64px}
+  .preview-toolbar strong{display:none}
+  .actions{width:100%;display:flex;justify-content:center;flex-wrap:wrap}
+  .screen-note{max-width:94vw;margin:0 auto}
+}
+@media print{.sheet{border:0!important;box-shadow:none!important}.sheet-one,.sheet-two{overflow:hidden}}
 
-    <script type="module" src="assets/js/script.mjs"></script>
-</body>
-</html>
+/* Ensure long section titles keep one line where page width permits. */
+.workarea .section-head{font-size:15.5px}
+.workarea .section-head span:last-child,.sheet-two>.section-head span:last-child{white-space:nowrap}
+.sheet-two>.section-head{font-size:16.5px}
+</style><style>
+/* Review fix: consistent 52px icon badges, not stretched by multi-line sections. */
+.sheet-two .system{grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:start}
+.sheet-two .system-icon{
+  width:52px;height:52px;min-width:52px;min-height:52px;
+  padding:11px;margin:0;border:0;box-shadow:none;
+  display:flex;justify-content:center;align-items:center;
+  align-self:start;justify-self:start;
+  background:#e9f5f3;border-radius:9px;color:#087e75;
+  font-size:initial;line-height:1;overflow:hidden;
+}
+.sheet-two .system-icon svg{display:block;width:28px;height:28px;flex:none;vertical-align:middle}
+.sheet-two .system-main{min-width:0}
+.sheet-two .system-title{align-items:center;min-height:27px}
+.sheet-two .bottom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sheet-two .bottom-grid .section-head{font-size:14px;white-space:nowrap;gap:7px}
+.sheet-two .bottom-grid .section-head .head-icon{flex:none}
+@media print{
+  .sheet-two .system-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style></head><body>
+<nav class="preview-toolbar"><strong>VI THÀNH SƠN · SOFTWARE ENGINEER</strong><div class="actions"><button aria-pressed="true" class="active" data-lang="vi" type="button">Tiếng Việt</button><button aria-pressed="false" data-lang="en" type="button">English</button><a class="save" download="Vi_Thanh_Son_CV_VI.pdf" href="CV_VI.pdf" id="save">↓ Tải PDF (2 trang)</a></div></nav>
+<p class="screen-note">Hai trang A4 hiển thị cạnh nhau · PDF sẽ in tuần tự trang 1, trang 2</p>
+<div class="preview-frame" id="vi"><main class="pages"><section aria-label="Page 1 of 2" class="sheet sheet-one">
+<header class="hero"><svg aria-hidden="true" class="art" preserveaspectratio="none" viewbox="0 0 740 143" xmlns="http://www.w3.org/2000/svg"><defs>
+<lineargradient id="navyg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1b6477"></stop><stop offset=".12" stop-color="#163d5b"></stop><stop offset=".55" stop-color="#133451"></stop><stop offset="1" stop-color="#10314d"></stop></lineargradient>
+<lineargradient id="deepg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#17506a"></stop><stop offset="1" stop-color="#137989"></stop></lineargradient>
+<lineargradient id="tealg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c7180"></stop><stop offset="1" stop-color="#07a798"></stop></lineargradient>
+<lineargradient id="mintg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d6f3ec"></stop><stop offset="1" stop-color="#f0faf7"></stop></lineargradient></defs>
+<rect fill="#ffffff" height="143" width="740"></rect>
+<path d="M699 0L738 0L650 143L610 143Z" fill="url(#mintg)"></path>
+<path d="M625 0H701L612 143H534Z" fill="url(#tealg)"></path>
+<path d="M541 0H627L536 143H451Z" fill="url(#deepg)"></path>
+<path d="M0 0H543L453 143H0Z" fill="url(#navyg)"></path>
+</svg><div class="hero-inner"><h1>VI THÀNH SƠN</h1><h3>Software Engineer</h3><p>Enterprise Systems  ·  System Integration  ·  AI-Augmented Development</p></div></header>
+<div class="page1-body"><aside class="sidebar">
+<div class="contacts"><div><i>✉</i><a href="mailto:sonvi10101999@gmail.com">sonvi10101999@gmail.com</a></div><div><i>☎</i><a href="tel:+84337517047">0337 517 047</a></div><div><i>⌖</i><span>Việt Nam</span></div><div><i>◆</i><a href="https://github.com/Thanhson99" rel="noopener noreferrer" target="_blank">github.com/Thanhson99</a></div><div><i>in</i><a href="https://www.linkedin.com/in/thanhson99/" rel="noopener noreferrer" target="_blank">linkedin.com/in/thanhson99</a></div></div>
+<div class="stats"><div><span class="stat-icon">▤</span><p><b>5+ năm kinh nghiệm</b><small>Phát triển phần mềm</small></p></div><div><span class="stat-icon">◇</span><p><b>Nhiều hệ thống</b><small>Finance · Insurance · Recruitment</small></p></div><div><span class="stat-icon">⌘</span><p><b>Development + Ops</b><small>Tích hợp và vận hành</small></p></div></div>
+<h2 class="section-head"><span class="head-icon">⚙</span><span>THẾ MẠNH CHUYÊN MÔN</span></h2><ul class="dot-list"><li>Phân tích yêu cầu và luồng nghiệp vụ</li><li>Phát triển backend, API và tích hợp hệ thống</li><li>Cải tiến, bảo trì ứng dụng legacy</li><li>Tích hợp thanh toán và xử lý webhook</li><li>Vận hành production và khắc phục sự cố</li><li>Phát triển phần mềm với AI hỗ trợ</li></ul>
+<h2 class="section-head"><span class="head-icon">◉</span><span>Công nghệ</span></h2><div class="tech-chips"><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Node.js</span><span>MySQL</span><span>Oracle</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Docker</span><span>Nginx</span><span>AWS S3</span><span>Git</span><span>CI/CD</span><span>SonarQube</span><span>Burp Suite</span></div>
+</aside><div class="workarea">
+<h2 class="section-head"><span class="head-icon">♙</span><span>Hồ sơ chuyên môn</span></h2><p class="summary">Kỹ sư phần mềm với hơn 5 năm kinh nghiệm xây dựng, tích hợp và vận hành các hệ thống nghiệp vụ trong lĩnh vực tài chính, bảo hiểm và tuyển dụng. Từng phát triển ứng dụng mới, cải tiến mã nguồn hiện hữu, thiết kế luồng xử lý dữ liệu và kết nối dịch vụ bên thứ ba. Hiện sử dụng AI coding assistants để hỗ trợ phân tích yêu cầu, triển khai, refactor và kiểm thử; kết hợp kiểm chứng nghiệp vụ với kinh nghiệm xử lý sự cố production.</p>
+<h2 class="section-head"><span class="head-icon">▣</span><span>KINH NGHIỆM LÀM VIỆC</span></h2><div class="employer"><div><strong>HOPEE</strong><div>Backend Developer · Dự án khách hàng Nhật</div></div><span class="period">02/2024 – Hiện tại</span></div>
+<p class="employer-intro">Phát triển và bảo trì ứng dụng bảo hiểm, tuyển dụng cho khách hàng Nhật Bản, từ xây dựng mới, nâng cấp hệ thống cũ đến tích hợp bên thứ ba và hỗ trợ vận hành.</p>
+<section class="project"><div class="project-band"><b class="index">01</b><div class="proj-heading"><strong>KanyuWeb Ecosystem</strong><em>Bảo hiểm · Nhật Bản</em></div></div><ul class="square-list"><li>KanyuWeb: mở rộng ứng dụng đăng ký bảo hiểm trên mã nguồn hiện hữu; điều chỉnh giao diện, luồng nghiệp vụ và xử lý dữ liệu theo yêu cầu khách hàng Nhật Bản.</li><li>CMS: trực tiếp phát triển từ đầu hệ thống quản trị nội dung, thiết kế lại một phần cơ sở dữ liệu và triển khai các chức năng phục vụ website mới.</li><li>Webhook &amp; thanh toán: bảo trì dịch vụ Webhook; tham gia chuyển đổi e-SCOTT sang VeriTrans, xử lý API, callback và kết quả giao dịch theo luồng nghiệp vụ.</li><li>Registration / MyPortal: tiếp nhận hỗ trợ bảo trì, phân tích lỗi và triển khai các bản sửa có phạm vi xác định khi được phân công.</li><li>Hạ tầng &amp; bảo mật: thao tác trên VM, nâng cấp PHP/Nginx và xử lý lỗ hổng được ghi nhận, chú trọng tương thích với ứng dụng đang vận hành.</li></ul></section><section class="project"><div class="project-band"><b class="index">02</b><div class="proj-heading"><strong>Mintoku</strong><em>Nền tảng tuyển dụng</em></div></div><ul class="square-list"><li>Phát triển backend cho nền tảng tuyển dụng; triển khai chat và thông báo thời gian thực với Firebase/Pusher, đồng thời duy trì các luồng ứng dụng hiện hữu.</li><li>Tích hợp AWS S3 để lưu trữ hình ảnh/media; cập nhật cấu trúc dữ liệu, hỗ trợ WordPress và điều tra, xử lý lỗi production.</li></ul></section><section class="project"><div class="project-band"><b class="index">03</b><div class="proj-heading"><strong>Chargeback Trail</strong><em>Shopify / Dispute management</em></div></div><ul class="square-list"><li>Tham gia phân tích yêu cầu, rà soát quy trình xử lý tranh chấp thanh toán và đánh giá phương án triển khai ứng dụng Chargeback Trail trên Shopify.</li></ul></section></div></div><span class="pageno">01 / 02</span></section>
+<section aria-label="Page 2 of 2" class="sheet sheet-two">
+<h2 class="section-head"><span class="head-icon">▣</span><span>KINH NGHIỆM LÀM VIỆC</span></h2><div class="employer shb-employer"><div><strong>SHB Finance</strong><div>Software Development Specialist · Tài chính</div></div><span class="period">07/2021 – 11/2023</span></div>
+<p class="shb-summary">Tham gia phát triển hệ thống khởi tạo khoản vay (LOS); đồng thời trực tiếp phụ trách phát triển và vận hành ba hệ thống quản trị dữ liệu khách hàng, cấu hình sản phẩm và nhân sự nội bộ.</p><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 3 7l9 5 9-5-9-5Z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg></div><div class="system-main"><div class="system-title"><strong>Loan Origination System (LOS)</strong><span>Hệ thống lõi</span></div><ul class="square-list"><li>Phân tích yêu cầu và triển khai luồng khởi tạo, xử lý hồ sơ vay; phát triển API kết nối LOS với hệ thống nội bộ và đối tác.</li><li>Phụ trách triển khai luồng phát hành thẻ tín dụng, từ tích hợp dịch vụ đến hỗ trợ go-live; đồng thời tích hợp nhận diện khuôn mặt, xác thực CMND/CCCD, CIC và chữ ký số.</li><li>Tối ưu xử lý backend và truy vấn Oracle; cải thiện kiểm soát truy cập, xử lý sự cố và hỗ trợ triển khai tính năng lên production.</li></ul></div></section><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-2a6 6 0 0 1 12 0v2"></path><path d="M17 11a3 3 0 1 0-1-5.8"></path><path d="M17 15a5 5 0 0 1 4 5v1"></path></svg></div><div class="system-main"><div class="system-title"><strong>Customer Data Management</strong><span>Hệ thống nội bộ</span></div><ul class="square-list"><li>Phụ trách độc lập phát triển và vận hành hệ thống dữ liệu khách hàng tập trung; triển khai phân quyền nhiều cấp, nâng cấp nghiệp vụ và xử lý lỗi production.</li></ul></div></section><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"></path><path d="m3 7 9 5 9-5"></path><path d="M12 12v10"></path></svg></div><div class="system-main"><div class="system-title"><strong>Product Configuration Management</strong><span>Hệ thống nội bộ</span></div><ul class="square-list"><li>Phụ trách độc lập hệ thống cấu hình sản phẩm tín dụng: tham số, lãi suất, hồ sơ yêu cầu, tìm kiếm, kiểm tra dữ liệu và theo dõi phiên bản cấu hình khi cập nhật chính sách.</li></ul></div></section><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="system-main"><div class="system-title"><strong>Staff &amp; Access Management</strong><span>Hệ thống nội bộ</span></div><ul class="square-list"><li>Phụ trách độc lập hệ thống quản lý nhân sự và phân quyền; triển khai quản trị vai trò, cập nhật chức năng và cải thiện luồng thao tác cho bộ phận vận hành.</li></ul></div></section>
+<h2 class="section-head"><span class="head-icon">◇</span><span>NĂNG LỰC &amp; CÔNG NGHỆ</span></h2><div class="expertise"><section class="expert"><h3>Ngôn ngữ &amp; Framework</h3><ul><li>PHP, Laravel, JavaScript</li><li>Python, Java, Node.js</li><li>Vue.js, jQuery, WordPress</li></ul></section><section class="expert"><h3>Dữ liệu &amp; Tích hợp</h3><ul><li>MySQL, Oracle, PostgreSQL</li><li>RabbitMQ, Firebase, Pusher</li><li>REST APIs, AWS S3, VeriTrans</li></ul></section><section class="expert"><h3>Hạ tầng &amp; Chất lượng</h3><ul><li>Linux, VM, Nginx, Docker</li><li>Git, GitHub Actions, CI/CD</li><li>SonarQube, Burp Suite; rà soát bảo mật</li></ul></section><section class="expert"><h3>AI &amp; Automation</h3><ul><li>ChatGPT, GitHub Copilot</li><li>AI-assisted implementation &amp; refactoring</li><li>Hỗ trợ test và kiểm chứng</li><li>Phân tích yêu cầu &amp; tài liệu hóa</li></ul></section></div>
+<div class="bottom-grid"><section><h2 class="section-head"><span class="head-icon">◈</span><span>Học vấn</span></h2><h3>Đại học Duy Tân</h3><p>Cử nhân Kỹ thuật Phần mềm · 2017–2021</p><p>GPA 3.21 / 4.00</p></section><section><h2 class="section-head"><span class="head-icon">◎</span><span>Ngoại ngữ</span></h2><p>Tiếng Việt — Bản ngữ</p><p>Tiếng Anh — Giao tiếp cơ bản</p></section></div>
+<span class="pageno">02 / 02</span></section></main></div>
+<div class="preview-frame" hidden="" id="en"><main class="pages"><section aria-label="Page 1 of 2" class="sheet sheet-one">
+<header class="hero"><svg aria-hidden="true" class="art" preserveaspectratio="none" viewbox="0 0 740 143" xmlns="http://www.w3.org/2000/svg"><defs>
+<lineargradient id="navyg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1b6477"></stop><stop offset=".12" stop-color="#163d5b"></stop><stop offset=".55" stop-color="#133451"></stop><stop offset="1" stop-color="#10314d"></stop></lineargradient>
+<lineargradient id="deepg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#17506a"></stop><stop offset="1" stop-color="#137989"></stop></lineargradient>
+<lineargradient id="tealg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c7180"></stop><stop offset="1" stop-color="#07a798"></stop></lineargradient>
+<lineargradient id="mintg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d6f3ec"></stop><stop offset="1" stop-color="#f0faf7"></stop></lineargradient></defs>
+<rect fill="#ffffff" height="143" width="740"></rect>
+<path d="M699 0L738 0L650 143L610 143Z" fill="url(#mintg)"></path>
+<path d="M625 0H701L612 143H534Z" fill="url(#tealg)"></path>
+<path d="M541 0H627L536 143H451Z" fill="url(#deepg)"></path>
+<path d="M0 0H543L453 143H0Z" fill="url(#navyg)"></path>
+</svg><div class="hero-inner"><h1>VI THANH SON</h1><h3>Software Engineer</h3><p>Enterprise Systems  ·  System Integration  ·  AI-Augmented Development</p></div></header>
+<div class="page1-body"><aside class="sidebar">
+<div class="contacts"><div><i>✉</i><a href="mailto:sonvi10101999@gmail.com">sonvi10101999@gmail.com</a></div><div><i>☎</i><a href="tel:+84337517047">0337 517 047</a></div><div><i>⌖</i><span>Vietnam</span></div><div><i>◆</i><a href="https://github.com/Thanhson99" rel="noopener noreferrer" target="_blank">github.com/Thanhson99</a></div><div><i>in</i><a href="https://www.linkedin.com/in/thanhson99/" rel="noopener noreferrer" target="_blank">linkedin.com/in/thanhson99</a></div></div>
+<div class="stats"><div><span class="stat-icon">▤</span><p><b>5+ years experience</b><small>Commercial experience</small></p></div><div><span class="stat-icon">◇</span><p><b>Multiple systems</b><small>Finance · Insurance · Recruitment</small></p></div><div><span class="stat-icon">⌘</span><p><b>Development + Ops</b><small>Delivery and operations</small></p></div></div>
+<h2 class="section-head"><span class="head-icon">⚙</span><span>ENGINEERING STRENGTHS</span></h2><ul class="dot-list"><li>Requirements &amp; business workflow analysis</li><li>Backend, API &amp; system integration</li><li>Legacy application enhancement &amp; maintenance</li><li>Payment and webhook integration</li><li>Production support &amp; incident resolution</li><li>AI-assisted software development</li></ul>
+<h2 class="section-head"><span class="head-icon">◉</span><span>Technologies</span></h2><div class="tech-chips"><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Node.js</span><span>MySQL</span><span>Oracle</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Docker</span><span>Nginx</span><span>AWS S3</span><span>Git</span><span>CI/CD</span><span>SonarQube</span><span>Burp Suite</span></div>
+</aside><div class="workarea">
+<h2 class="section-head"><span class="head-icon">♙</span><span>Professional profile</span></h2><p class="summary">Software Engineer with 5+ years of experience building, integrating, and supporting business applications across finance, insurance, and recruitment. Experience spans greenfield development, legacy system enhancement, data workflows, and third-party integrations. Uses AI coding assistants for requirements analysis, implementation, refactoring, and test support, while validating business behavior and addressing production issues.</p>
+<h2 class="section-head"><span class="head-icon">▣</span><span>PROFESSIONAL EXPERIENCE</span></h2><div class="employer"><div><strong>HOPEE</strong><div>Backend Developer · Japanese client projects</div></div><span class="period">Feb 2024 – Present</span></div>
+<p class="employer-intro">Developed and maintained insurance and recruitment applications for Japanese clients, covering new systems, legacy enhancements, third-party integrations, and operational support.</p>
+<section class="project"><div class="project-band"><b class="index">01</b><div class="proj-heading"><strong>KanyuWeb Ecosystem</strong><em>Insurance · Japan</em></div></div><ul class="square-list"><li>KanyuWeb: enhanced the existing insurance registration application, adapting interfaces, business flows, and data handling to Japanese client requirements.</li><li>CMS: independently developed a new content management system, redesigned parts of the database schema, and implemented administrative features for the new site.</li><li>Webhook &amp; payments: maintained the existing Webhook service; contributed to the e-SCOTT-to-VeriTrans migration, including API exchanges, callbacks, and transaction results.</li><li>Registration / MyPortal: provided backup maintenance, investigated incidents, and delivered scoped fixes when assigned.</li><li>Infrastructure &amp; security: worked with VMs, PHP/Nginx upgrades, and remediation of reported vulnerabilities while considering compatibility with live applications.</li></ul></section><section class="project"><div class="project-band"><b class="index">02</b><div class="proj-heading"><strong>Mintoku</strong><em>Recruitment platform</em></div></div><ul class="square-list"><li>Developed backend functionality for a recruitment platform, including real-time chat and notifications using Firebase/Pusher, and maintained existing application workflows.</li><li>Integrated AWS S3 for image/media storage; contributed database changes, supported WordPress components, and investigated production issues.</li></ul></section><section class="project"><div class="project-band"><b class="index">03</b><div class="proj-heading"><strong>Chargeback Trail</strong><em>Shopify / Dispute management</em></div></div><ul class="square-list"><li>Contributed to requirements analysis, payment dispute workflow reviews, and assessment of implementation approaches for the Chargeback Trail Shopify application.</li></ul></section></div></div><span class="pageno">01 / 02</span></section>
+<section aria-label="Page 2 of 2" class="sheet sheet-two">
+<h2 class="section-head"><span class="head-icon">▣</span><span>PROFESSIONAL EXPERIENCE</span></h2><div class="employer shb-employer"><div><strong>SHB Finance</strong><div>Software Development Specialist · Finance</div></div><span class="period">Jul 2021 – Nov 2023</span></div>
+<p class="shb-summary">Contributed to the Loan Origination System (LOS) and independently developed and operated three internal platforms for customer data, product configuration, and staff administration.</p><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 3 7l9 5 9-5-9-5Z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg></div><div class="system-main"><div class="system-title"><strong>Loan Origination System (LOS)</strong><span>Core system</span></div><ul class="square-list"><li>Analyzed requirements and implemented loan origination workflows and APIs connecting LOS with internal and third-party systems.</li><li>Led implementation of a credit-card issuance workflow through third-party integrations and go-live support; integrated facial recognition, ID verification, CIC data, and digital signatures.</li><li>Optimized backend logic and Oracle queries, improved access controls, resolved incidents, and supported production releases.</li></ul></div></section><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-2a6 6 0 0 1 12 0v2"></path><path d="M17 11a3 3 0 1 0-1-5.8"></path><path d="M17 15a5 5 0 0 1 4 5v1"></path></svg></div><div class="system-main"><div class="system-title"><strong>Customer Data Management</strong><span>Internal system</span></div><ul class="square-list"><li>Independently developed and operated centralized customer data management, including multi-level permissions, business enhancements, and production issue resolution.</li></ul></div></section><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"></path><path d="m3 7 9 5 9-5"></path><path d="M12 12v10"></path></svg></div><div class="system-main"><div class="system-title"><strong>Product Configuration Management</strong><span>Internal system</span></div><ul class="square-list"><li>Independently maintained lending-product configuration, including rates, required documents, search, validation, and configuration version tracking for policy changes.</li></ul></div></section><section class="system"><div class="system-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="system-main"><div class="system-title"><strong>Staff &amp; Access Management</strong><span>Internal system</span></div><ul class="square-list"><li>Independently developed and maintained staff and access management, implementing role administration and improving operational workflows.</li></ul></div></section>
+<h2 class="section-head"><span class="head-icon">◇</span><span>TECHNICAL SKILLS &amp; TOOLS</span></h2><div class="expertise"><section class="expert"><h3>Languages &amp; Frameworks</h3><ul><li>PHP, Laravel, JavaScript</li><li>Python, Java, Node.js</li><li>Vue.js, jQuery, WordPress</li></ul></section><section class="expert"><h3>Data &amp; Integrations</h3><ul><li>MySQL, Oracle, PostgreSQL</li><li>RabbitMQ, Firebase, Pusher</li><li>REST APIs, AWS S3, VeriTrans</li></ul></section><section class="expert"><h3>Infrastructure &amp; Quality</h3><ul><li>Linux, VM, Nginx, Docker</li><li>Git, GitHub Actions, CI/CD</li><li>SonarQube, Burp Suite; security review</li></ul></section><section class="expert"><h3>AI &amp; Automation</h3><ul><li>ChatGPT, GitHub Copilot</li><li>AI-assisted implementation &amp; refactoring</li><li>Testing support &amp; validation</li><li>Requirements &amp; documentation</li></ul></section></div>
+<div class="bottom-grid"><section><h2 class="section-head"><span class="head-icon">◈</span><span>Education</span></h2><h3>Duy Tan University</h3><p>B.Eng. in Software Engineering · 2017–2021</p><p>GPA 3.21 / 4.00</p></section><section><h2 class="section-head"><span class="head-icon">◎</span><span>Languages</span></h2><p>Vietnamese — Native</p><p>English — Basic communication</p></section></div>
+<span class="pageno">02 / 02</span></section></main></div>
+<script>
+(function(){
+ const frames={vi:document.getElementById('vi'),en:document.getElementById('en')};
+ function select(lang){for(const [key,frame] of Object.entries(frames)) frame.hidden=key!==lang;document.querySelectorAll('[data-lang]').forEach(b=>{const a=b.dataset.lang===lang;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});document.documentElement.lang=lang;document.getElementById('save').textContent=lang==='vi'?'↓ Tải PDF (2 trang)':'↓ Download PDF (2 pages)';document.getElementById('save').href=lang==='vi'?'CV_VI.pdf':'CV_EN.pdf';document.getElementById('save').download=lang==='vi'?'Vi_Thanh_Son_CV_VI.pdf':'Vi_Thanh_Son_CV_EN.pdf';try{history.replaceState(null,'',location.pathname+'?lang='+lang);}catch(e){/* Sandbox preview does not permit URL updates. */}}
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.lang)));
+
+ select(new URLSearchParams(location.search).get('lang')==='en'?'en':'vi');
+})();
+
+(function(){
+const frames = [...document.querySelectorAll('.preview-frame')];
+function scaleSheets(){
+ const stacked=window.innerWidth<850;
+ const nativeWidth=stacked ? 794 : 1610;
+ const gutter=stacked ? 20 : 46;
+ const scale=Math.min(1,(window.innerWidth-gutter)/nativeWidth);
+ frames.forEach(frame=>{frame.style.setProperty('--preview-scale',String(Math.max(.24,scale)));});
+}
+window.addEventListener('resize',scaleSheets,{passive:true});
+scaleSheets();
+})();</script></body></html>
