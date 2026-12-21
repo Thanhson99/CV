@@ -28,3 +28,24 @@ jobs:
         run: node --check assets/js/resume.mjs
       - name: Resume content checks
         run: node --test tests/*.test.mjs
+      - name: Print both languages to PDF and validate A4 page count
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v google-chrome
+          command -v pdfinfo
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/resume-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          sleep 2
+          for lang in vi en; do
+            google-chrome --headless --no-sandbox --disable-gpu \
+              --no-pdf-header-footer --virtual-time-budget=4000 \
+              --print-to-pdf="/tmp/resume-${lang}.pdf" \
+              "http://127.0.0.1:8765/?lang=${lang}"
+            pdfinfo "/tmp/resume-${lang}.pdf"
+            pages=$(pdfinfo "/tmp/resume-${lang}.pdf" | awk '/^Pages:/ {print $2}')
+            size=$(pdfinfo "/tmp/resume-${lang}.pdf" | awk -F': ' '/^Page size:/ {print $2}')
+            echo "${lang}: ${pages} pages, ${size}"
+            test "$pages" = "2"
+          done
