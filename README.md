@@ -1,36 +1,50 @@
 # Vi Thành Sơn — Software Engineer CV
 
-Website: **https://thanhson99.github.io/CV/**
+**Live:** https://thanhson99.github.io/CV/
 
-Bilingual, responsive resume (Vietnamese / English) based on the approved two-page design.
+Responsive, bilingual (Vietnamese / English), two-page A4 resume based on the approved design.
 
-## How it works
+## File structure
 
-- `index.html` at the **repository root** is the GitHub Pages entrypoint.
-- On wide screens, the two A4 sheets are displayed **side by side**.
-- On smaller screens, the sheets are **stacked vertically** and scaled to the viewport.
-- Use **Tiếng Việt / English** to switch language without changing the layout.
-- Use **Tải PDF / Download PDF** for a two-page A4 portrait PDF in the chosen language.
-- `CV_VI.pdf` and `CV_EN.pdf` are generated **from the same HTML** and checked for two pages by `.github/workflows/build-cv-pdfs.yml`.
+```text
+CV/
+├── index.html                      # GitHub Pages homepage (HTML + CSS + JS)
+├── CV_VI.pdf                       # Approved two-page Vietnamese PDF
+├── CV_EN.pdf                       # Approved two-page English PDF
+├── .github/workflows/
+│   └── build-cv-pdfs.yml          # Validates HTML controls and PDFs
+└── README.md
+```
 
-## Editing
+Legacy `assets/`, `data/`, `images/` and older PDF files are retained for historical reference. The new CV website does not load the legacy data or JS.
 
-The release is a self-contained static `index.html` (HTML, CSS, and JavaScript in one file) to make it easy to host on GitHub Pages.
+## Features
 
-For content revisions, update **both** language sections and regenerate PDFs. The old `data/`, `assets/`, and historical PDF exports are retained from earlier versions and are **not** loaded by the new page.
+- Desktop: two pages **side by side**.
+- Mobile/tablet: the same pages **stack vertically**, scaled to fit the viewport.
+- Instant VI/EN language switching.
+- Direct downloads: **CV_VI.pdf** and **CV_EN.pdf**, each **two A4 portrait pages**.
+- Contact links to GitHub, LinkedIn, email and telephone.
+- No framework, backend server or build step required.
 
-## Local test
+## Test locally
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. Test both languages and the download links.
+Open http://localhost:8000/ and test both language buttons and both PDF downloads.
 
-## GitHub Pages
+## Publishing
 
-Repository **Settings → Pages → Build and deployment** should use **Deploy from a branch**, branch **main**, folder **/(root)**.
+GitHub Pages should be configured in **Settings → Pages** with:
+- Source: **Deploy from a branch**
+- Branch: **main**
+- Folder: **/(root)**
 
-## Publishing policy
+The website uses `index.html` in the repository root, so the public URL is:
+https://thanhson99.github.io/CV/
 
-This change was reviewed as HTML/PDF prior to merge. Keep the site and the generated PDF exports in sync; do not manually edit the PDF files.
+## Updating the resume
+
+Edit the Vietnamese and English content in `index.html` together. **Regenerate both PDF exports from the updated HTML**, review page breaks, and commit all three files in the same pull request. GitHub Actions verifies that the PDF files are readable A4 documents with exactly two pages. The workflow deliberately has read-only permissions and does not overwrite approved PDFs.
