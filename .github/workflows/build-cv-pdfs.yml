@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install PDF validation utilities
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Validate static HTML and two-page PDF exports
         shell: bash
         run: |
