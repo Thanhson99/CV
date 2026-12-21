@@ -1,0 +1,30 @@
+name: Resume quality checks
+on:
+  push:
+    paths:
+      - "index.html"
+      - "assets/css/resume.css"
+      - "assets/js/resume.mjs"
+      - "tests/**"
+      - ".github/workflows/resume-checks.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "assets/css/resume.css"
+      - "assets/js/resume.mjs"
+      - "tests/**"
+      - ".github/workflows/resume-checks.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JavaScript syntax
+        run: node --check assets/js/resume.mjs
+      - name: Resume content checks
+        run: node --test tests/*.test.mjs
