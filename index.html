@@ -1,45 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">CV - Vi Thanh Son</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12344b">
+  <meta name="description" content="Vi Thanh Son — Software Engineer. Enterprise applications, system integration and AI-augmented development.">
+  <title>Vi Thanh Son | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/resume.css">
+  <script type="module" src="./assets/js/resume.mjs"></script>
 </head>
 <body>
-    <div class="page-toolbar">
-        <div class="language-switcher">
-            <select id="languageSelect"></select>
-        </div>
+  <nav class="toolbar" aria-label="Resume controls">
+    <div class="toolbar-brand"><span class="brand-symbol">VS.</span> <span data-ui="title">Professional Resume</span></div>
+    <div class="toolbar-actions">
+      <div class="lang-picker" role="group" aria-label="Language">
+        <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="download-btn" type="button" id="downloadPdf"><span aria-hidden="true">↓</span> <span data-ui="download">Lưu PDF</span></button>
     </div>
-
-    <div class="cv-shell">
-        <aside class="sidebar">
-            <div class="profile-card" id="profileRoot"></div>
-            <div id="sidebarSectionsRoot"></div>
-        </aside>
-
-        <main class="main-content" id="mainContentRoot"></main>
-    </div>
-
-    <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
-        <div class="lightbox-backdrop" data-close-lightbox></div>
-        <div class="lightbox-dialog" role="dialog" aria-modal="true" id="lightboxDialog">
-            <button type="button" class="lightbox-close" id="closeLightbox">
-                <i class="fas fa-times"></i>
-            </button>
-            <img src="images/avatar.png" alt="" class="lightbox-image" id="lightboxImage">
-        </div>
-    </div>
-
-    <button id="downloadBtn" aria-label="Export PDF">
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/pdf.png" alt="Export PDF">
-    </button>
-
-    <script type="module" src="assets/js/script.mjs"></script>
+  </nav>
+  <main class="resume-wrap" id="resume" aria-live="polite">
+    <p class="loading">Đang tải hồ sơ…</p>
+  </main>
+  <footer class="web-footer"><span data-ui="footnote">Bản in được tối ưu cho 2 trang A4. Trong hộp thoại in, chọn “Save as PDF”, khổ A4, tỷ lệ 100%, tắt headers/footers.</span></footer>
 </body>
 </html>
