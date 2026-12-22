@@ -37,10 +37,15 @@ jobs:
           grep -q 'Vi-Thanh-Son-Resume-EN.pdf' index.html
           ! grep -q 'CV_VI.pdf' index.html
           ! grep -q 'CV_EN.pdf' index.html
+          test "$(grep -o 'OpenAI Codex, Claude Code' index.html | wc -l)" -eq 2
+          ! grep -q 'ChatGPT, GitHub Copilot' index.html
           for file in Vi-Thanh-Son-Resume-VI.pdf Vi-Thanh-Son-Resume-EN.pdf; do
             test -s "$file"
             pages=$(pdfinfo "$file" | awk '/^Pages:/ {print $2}')
             echo "$file: $pages pages"
             test "$pages" = "2"
             pdfinfo "$file" | grep -q "A4"
+            pdftotext -layout "$file" - | grep -q 'OpenAI Codex'
+            pdftotext -layout "$file" - | grep -q 'Claude Code'
+            ! pdftotext -layout "$file" - | grep -q 'GitHub Copilot'
           done
