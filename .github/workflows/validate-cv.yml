@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           test -s index.html
           grep -q '<html lang="en">' index.html
-          grep -q "get('lang')==='vi'?'vi':'en'" index.html
+          grep -Fq "select('en');" index.html
           grep -q 'data-lang="vi"' index.html
           grep -q 'data-lang="en"' index.html
           grep -q 'Vi-Thanh-Son-Resume-VI.pdf' index.html

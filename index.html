@@ -237,7 +237,7 @@ body{font-family:Arial,'DejaVu Sans',sans-serif;background:#e9eef3}
  function select(lang){for(const [key,frame] of Object.entries(frames)) frame.hidden=key!==lang;document.querySelectorAll('[data-lang]').forEach(b=>{const a=b.dataset.lang===lang;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});document.documentElement.lang=lang;document.getElementById('save').textContent=lang==='vi'?'↓ Tải PDF':'↓ Download PDF';document.getElementById('save').href=lang==='vi'?'Vi-Thanh-Son-Resume-VI.pdf':'Vi-Thanh-Son-Resume-EN.pdf';document.getElementById('save').download=lang==='vi'?'Vi-Thanh-Son-Resume-VI.pdf':'Vi-Thanh-Son-Resume-EN.pdf';/* Preserve the clean GitHub Pages URL during language switching. */}
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.lang)));
 
- select(new URLSearchParams(location.search).get('lang')==='vi'?'vi':'en');
+ // Open the CV in English on every fresh page load; language changes remain user-driven.\n select('en');
 })();
 
 (function(){
