@@ -1,50 +1,40 @@
-# Vi Thành Sơn — Software Engineer CV
+# Vi Thành Sơn
 
-**Live:** https://thanhson99.github.io/CV/
+**Software Engineer | Enterprise Systems · System Integration · AI-Augmented Development**
 
-Responsive, bilingual (Vietnamese / English), two-page A4 resume based on the approved design.
+Software Engineer with 5+ years of experience developing, integrating, and maintaining business applications in **financial services, insurance, and recruitment** across Vietnam and Japan.
 
-## File structure
+My background includes enterprise backend development, business workflows, API integrations, legacy application enhancements, production support, and the use of AI coding assistants to accelerate implementation, refactoring, and testing.
 
-```text
-CV/
-├── index.html                      # GitHub Pages homepage (HTML + CSS + JS)
-├── CV_VI.pdf                       # Approved two-page Vietnamese PDF
-├── CV_EN.pdf                       # Approved two-page English PDF
-├── .github/workflows/
-│   └── build-cv-pdfs.yml          # Validates HTML controls and PDFs
-└── README.md
-```
+## Professional Experience
 
-Legacy `assets/`, `data/`, `images/` and older PDF files are retained for historical reference. The new CV website does not load the legacy data or JS.
+**HOPEE · Feb 2024 – Present**  
+Contribute to Japanese-client applications, including the KanyuWeb insurance ecosystem and Mintoku recruitment platform. Responsibilities span developing a new CMS, maintaining existing applications and webhooks, integrating payment services, and supporting production infrastructure. Also participated in requirement and solution reviews for Chargeback Trail.
 
-## Features
+**SHB Finance · Jul 2021 – Nov 2023**  
+Contributed to the Loan Origination System (LOS), including credit-card issuance integrations, identity verification, and Oracle-backed workflows. Independently developed and maintained internal customer data, product configuration, and staff-access management applications.
 
-- Desktop: two pages **side by side**.
-- Mobile/tablet: the same pages **stack vertically**, scaled to fit the viewport.
-- Instant VI/EN language switching.
-- Direct downloads: **CV_VI.pdf** and **CV_EN.pdf**, each **two A4 portrait pages**.
-- Contact links to GitHub, LinkedIn, email and telephone.
-- No framework, backend server or build step required.
+## Technical Focus
 
-## Test locally
+- **Software engineering:** Backend systems, REST APIs, business workflows, system integration, legacy modernization.
+- **Languages & frameworks:** PHP, Laravel, JavaScript, Node.js, Python; experience with frontend integrations.
+- **Data & infrastructure:** MySQL, PostgreSQL, Oracle, RabbitMQ, Linux, Nginx, Docker, AWS S3.
+- **Quality & automation:** Git, CI/CD, SonarQube, Burp Suite, and AI-assisted software delivery.
 
-```sh
-python3 -m http.server 8000
-```
+## Resume
 
-Open http://localhost:8000/ and test both language buttons and both PDF downloads.
+- [View resume online](https://thanhson99.github.io/CV/) — English by default; Vietnamese available through the language selector.
+- [Download English PDF](./Vi-Thanh-Son-Resume-EN.pdf)
+- [Download Vietnamese PDF](./Vi-Thanh-Son-Resume-VI.pdf)
 
-## Publishing
+The website displays both A4 pages side-by-side on wide screens and stacks them vertically on narrower screens. The downloadable PDFs each contain two portrait A4 pages.
 
-GitHub Pages should be configured in **Settings → Pages** with:
-- Source: **Deploy from a branch**
-- Branch: **main**
-- Folder: **/(root)**
+## Contact
 
-The website uses `index.html` in the repository root, so the public URL is:
-https://thanhson99.github.io/CV/
+- **Email:** [sonvi10101999@gmail.com](mailto:sonvi10101999@gmail.com)
+- **GitHub:** [github.com/Thanhson99](https://github.com/Thanhson99)
+- **LinkedIn:** [linkedin.com/in/thanhson99](https://www.linkedin.com/in/thanhson99/)
 
-## Updating the resume
+---
 
-Edit the Vietnamese and English content in `index.html` together. **Regenerate both PDF exports from the updated HTML**, review page breaks, and commit all three files in the same pull request. GitHub Actions verifies that the PDF files are readable A4 documents with exactly two pages. The workflow deliberately has read-only permissions and does not overwrite approved PDFs.
+*Personal learning and experimental repositories are available separately on GitHub.*

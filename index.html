@@ -173,7 +173,7 @@ body{font-family:Arial,'DejaVu Sans',sans-serif;background:#e9eef3}
   .sheet-two .system-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style></head><body>
-<nav class="preview-toolbar"><strong>VI THÀNH SƠN · SOFTWARE ENGINEER</strong><div class="actions"><button aria-pressed="false" data-lang="vi" type="button">Tiếng Việt</button><button aria-pressed="true" class="active" data-lang="en" type="button">English</button><a class="save" download="Vi_Thanh_Son_CV_EN.pdf" href="CV_EN.pdf" id="save">↓ Download PDF</a></div></nav>
+<nav class="preview-toolbar"><strong>VI THÀNH SƠN · SOFTWARE ENGINEER</strong><div class="actions"><button aria-pressed="false" data-lang="vi" type="button">Tiếng Việt</button><button aria-pressed="true" class="active" data-lang="en" type="button">English</button><a class="save" download="Vi-Thanh-Son-Resume-EN.pdf" href="Vi-Thanh-Son-Resume-EN.pdf" id="save">↓ Download PDF</a></div></nav>
 
 <div class="preview-frame" hidden="" id="vi"><main class="pages"><section aria-label="Page 1 of 2" class="sheet sheet-one">
 <header class="hero"><svg aria-hidden="true" class="art" preserveaspectratio="none" viewbox="0 0 740 143" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -234,7 +234,7 @@ body{font-family:Arial,'DejaVu Sans',sans-serif;background:#e9eef3}
 <script>
 (function(){
  const frames={vi:document.getElementById('vi'),en:document.getElementById('en')};
- function select(lang){for(const [key,frame] of Object.entries(frames)) frame.hidden=key!==lang;document.querySelectorAll('[data-lang]').forEach(b=>{const a=b.dataset.lang===lang;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});document.documentElement.lang=lang;document.getElementById('save').textContent=lang==='vi'?'↓ Tải PDF':'↓ Download PDF';document.getElementById('save').href=lang==='vi'?'CV_VI.pdf':'CV_EN.pdf';document.getElementById('save').download=lang==='vi'?'Vi_Thanh_Son_CV_VI.pdf':'Vi_Thanh_Son_CV_EN.pdf';try{history.replaceState(null,'',location.pathname+'?lang='+lang);}catch(e){/* Sandbox preview does not permit URL updates. */}}
+ function select(lang){for(const [key,frame] of Object.entries(frames)) frame.hidden=key!==lang;document.querySelectorAll('[data-lang]').forEach(b=>{const a=b.dataset.lang===lang;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});document.documentElement.lang=lang;document.getElementById('save').textContent=lang==='vi'?'↓ Tải PDF':'↓ Download PDF';document.getElementById('save').href=lang==='vi'?'Vi-Thanh-Son-Resume-VI.pdf':'Vi-Thanh-Son-Resume-EN.pdf';document.getElementById('save').download=lang==='vi'?'Vi-Thanh-Son-Resume-VI.pdf':'Vi-Thanh-Son-Resume-EN.pdf';/* Preserve the clean GitHub Pages URL during language switching. */}
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.lang)));
 
  select(new URLSearchParams(location.search).get('lang')==='vi'?'vi':'en');
