@@ -1,0 +1,46 @@
+name: Sync approved CV PDFs for AI section
+
+on:
+  push:
+    branches:
+      - fix/refresh-ai-engineering
+    paths:
+      - index.html
+      - scripts/refresh_ai_section.py
+      - .github/workflows/sync-ai-pdfs.yml
+
+permissions:
+  contents: write
+
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Install PDF tools and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-croscore poppler-utils
+          python -m pip install --user pymupdf==1.26.7
+      - name: Update approved PDF exports
+        run: python scripts/refresh_ai_section.py
+      - name: Validate PDF exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in Vi-Thanh-Son-Resume-EN.pdf Vi-Thanh-Son-Resume-VI.pdf; do
+            test "$(pdfinfo "$file" | awk '/^Pages:/ {print $2}')" = "2"
+            pdftotext -layout "$file" - | grep -q "OpenAI Codex"
+            if pdftotext -layout "$file" - | grep -q "GitHub Copilot"; then exit 1; fi
+          done
+      - name: Commit PDF updates back to the feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Vi-Thanh-Son-Resume-EN.pdf Vi-Thanh-Son-Resume-VI.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(cv): synchronize bilingual PDFs with AI skills"
+            git push origin HEAD:fix/refresh-ai-engineering
+          fi
